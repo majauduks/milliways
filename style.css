@@ -1,0 +1,277 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono&family=VT323&family=Audiowide&display=swap');
+
+/* COLOUR PALETTE */
+
+:root {
+    --background: #080c10;
+    --primary: #a7f3b0;
+    --secondary: #568c64;
+    --accent: #e6b77a;
+}
+
+/* GENERAL LAYOUT */
+
+body {
+    background-color: var(--background);
+    color: var(--primary);
+    font-family: 'Space Mono', monospace;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+section {
+    width: 90%;
+    max-width: 750px;
+    line-height: 1.8;
+    padding-bottom: 40px;
+}
+
+/* TYPOGRAPHY */
+
+h1 {
+    font-size: clamp(32px, 8vw, 60px);
+    font-family: 'Audiowide', sans-serif;
+    letter-spacing: 0.05em;
+}
+
+h2 {
+    font-family: 'VT323', monospace;
+    font-size: 26px;
+    letter-spacing: 2px;
+    font-weight: normal;
+}
+
+p {
+    font-family: 'VT323', monospace;
+    font-size: 22px;
+}
+
+.synthwave-header {
+    font-family: 'Audiowide', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #fff;
+    text-shadow: 0 0 8px #ff00ff, 0 0 20px #00ffff;
+}
+
+/* BUTTONS */
+
+button {
+    background-color: transparent;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    padding: 12px 25px;
+    font-family: 'Space Mono', monospace;
+    font-size: 16px;
+    cursor: crosshair;
+    margin-top: 25px;
+    transition: 0.3s;
+    max-width: 100%;
+}
+
+button:hover {
+    background-color: var(--primary);
+    color: var(--background);
+    box-shadow: 0 0 15px var(--secondary);
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+#transmission {
+    animation: fadeIn 0.5s ease-in;
+}
+
+#councilSummons {
+    animation: fadeIn 1.5s ease-in;
+}
+
+#invitation,
+#identification,
+#characterProfile {
+    animation: fadeIn 1.5s ease-in;
+}
+
+/* TYPEWRITER MESSAGE */
+
+#message {
+    white-space: pre-wrap;
+}
+
+/* COUNCIL INVITATION */
+
+#invitation h1 {
+    font-size: clamp(24px, 6vw, 36px);
+}
+
+#invitation h2 {
+    font-size: 22px;
+}
+
+#invitation p {
+    text-shadow: 0 0 8px #ff00ff, 0 0 20px #00ffff;
+    font-family: 'VT323', monospace;
+    font-size: 18px;
+}
+
+/* IDENTITY RETRIEVAL */
+
+#guestName {
+    background-color: transparent;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    padding: 15px;
+    font-family: inherit;
+    font-size: 18px;
+    text-align: center;
+    outline: none;
+    max-width: 80%;
+}
+
+#guestName:focus {
+    box-shadow: 0 0 15px var(--secondary);
+}
+
+#assignBtn {
+    display: block;
+    margin: 30px auto;
+}
+
+/* CHARACTER PROFILE */
+
+#characterProfile {
+    max-width: 700px;
+}
+
+#characterImage {
+    width: 280px;
+    max-width: 85%;
+    max-height: 350px;
+    object-fit: contain;
+    border-radius: 10px;
+    border: 1px solid var(--primary);
+    box-shadow: 0 0 20px var(--secondary);
+    margin: 25px 0;
+}
+
+#characterName {
+    font-size: clamp(24px, 6vw, 42px);
+}
+
+#characterUniverse {
+    color: var(--accent);
+}
+
+#characterProfile p {
+    line-height: 1.8;
+}
+
+#characterProfile h2 {
+    margin-top: 30px;
+}
+
+#atlasBtn {
+    margin-top: 35px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+    section {
+        width: 88%;
+    }
+
+    p {
+        font-size: 20px;
+    }
+
+    button {
+        font-size: 14px;
+        padding: 12px 18px;
+    }
+}
+
+
+/* INTERDIMENSIONAL ATLAS */
+
+#atlas,
+#worldProfile {
+    animation: fadeIn 1s ease-in;
+}
+
+#worldGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.worldCard {
+    display: block;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--primary);
+    background-color: var(--background);
+    transition: 0.3s;
+}
+
+.worldCard img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+}
+
+.worldCard h2 {
+    font-size: 20px;
+    padding: 12px;
+    margin: 0;
+}
+
+.worldCard:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 20px var(--secondary);
+}
+
+#worldImage {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border: 1px solid var(--primary);
+    margin: 20px 0;
+}
+
+#worldName {
+    font-size: clamp(24px, 5vw, 36px);
+}
+
+#worldDescription {
+    text-align: left;
+    line-height: 1.8;
+}
+
+#worldCharacters {
+    color: var(--accent);
+}
+
+@media (max-width: 550px) {
+    #worldGrid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Milliways  | Transmission 032</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1>Milliways</h1>
+    <<section id="intro">
+    <h2>Transmission No. 032</h2>
+
+    <img id="invitationImage"
+         src="images/invitation.png"
+         alt="Milliways incoming transmission">
+
+    <p>An anomaly has been detected</p>
+
+    <button id="decryptBtn">Decrypt transmission</button>
+</section>
+    
+    
+    <section id="transmission" hidden>
+        <p id="message"></p>
+        <button id="councilSummons" hidden>Access council summons</button>
+    </section>
+
+    
+    
+
+    <section id="invitation" hidden>
+        <h2>CLASSIFIED DOCUMENT //032</h2>
+        <h1>INTERDIMENSIONAL COUNCIL</h1>
+        <p>Your presence is hereby requested at an emergency gathering of representatives from across the multiverse.</p>
+        <p>DATE OF CONVERGENCE</p>
+        <p>09.01.2027</p>
+        <p>Coordinates</p>
+        <p>Planet Earth · East Gate Living</p>
+        <button id="identity">Retrieve your identity</button>
+    </section>
+<section id="identification" hidden>
+    <h2>Interdimensional Identification System</h2>
+    <p>Enter your earthly name.</p>
+    <input type="text" id="guestName" placeholder="Your name">
+    <button id="assignBtn">Retrieve identity</button>
+</section>
+
+<section id="characterProfile" hidden>
+    <h2>Identity confirmed</h2>
+
+    <img id="characterImage" alt="Character portrait">
+    <h1 id="characterName"></h1>
+    <h2 id="characterUniverse"></h2>
+
+    <p id="characterDescription"></p>
+
+    <h2>Strengths</h2>
+    <p id="characterStrengths"></p>
+
+    <h2>Weaknesses</h2>
+    <p id="characterWeaknesses"></p>
+
+    <button id="atlasBtn">Access interdimensional atlas</button>
+</section>
+<section id="atlas" hidden>
+    <h2>INTERDIMENSIONAL ATLAS</h2>
+    <p>Select a reality to explore.</p>
+
+    <div id="worldGrid"></div>
+
+    <button id="backToCharacter">Return to identity</button>
+</section>
+
+<section id="worldProfile" hidden>
+    <h2>CLASSIFIED REALITY FILE</h2>
+
+    <img id="worldImage" alt="World illustration">
+
+    <h1 id="worldName"></h1>
+    <p id="worldDescription"></p>
+
+    <h2>COUNCIL REPRESENTATIVES</h2>
+    <p id="worldCharacters"></p>
+
+    <button id="backToAtlas">Return to atlas</button>
+</section> 
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+</body>
+</html>
