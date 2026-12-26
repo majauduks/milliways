@@ -1,9 +1,13 @@
 
+// SUPABASE CONNECTION
+
 const db = window.supabase.createClient(
     "https://lzygvrrpgxfqrrmhahjw.supabase.co",
     "sb_publishable_-zQXmOYh_CUpgUUHwFeb3A_lXrNIt97"
 );
+
 console.log("Javascript is connected");
+
 
 // HTML ELEMENTS
 
@@ -20,19 +24,46 @@ const assignBtn = document.getElementById("assignBtn");
 const guestName = document.getElementById("guestName");
 const characterProfile = document.getElementById("characterProfile");
 
+const atlasBtn = document.getElementById("atlasBtn");
+const atlas = document.getElementById("atlas");
+const worldGrid = document.getElementById("worldGrid");
+const worldProfile = document.getElementById("worldProfile");
+
+const backToAtlas = document.getElementById("backToAtlas");
+const backToCharacter = document.getElementById("backToCharacter");
+
+const endingBtn = document.getElementById("endingBtn");
+const ending = document.getElementById("ending");
+
+
+// SCREEN NAVIGATION
+
+function showScreen(currentScreen, nextScreen) {
+    currentScreen.hidden = true;
+    nextScreen.hidden = false;
+
+    window.scrollTo({
+        top: 0,
+        behavior: "instant"
+    });
+}
+
+
 // TRANSMISSION TEXT
 
 const text = "Transmission decrypted.\n\nThe fundamental answer has changed from 42 to 32.\n\nAn Interdimensional Council must convene.";
 
 let i = 0;
 
+
 // SCREEN 1 - DECRYPT TRANSMISSION
 
 decryptBtn.addEventListener("click", function () {
-    intro.hidden = true;
-    transmission.hidden = false;
+    showScreen(intro, transmission);
+
     setTimeout(typewritter, 500);
 });
+
 
 // SCREEN 2 - TYPEWRITER EFFECT
 
@@ -51,19 +82,20 @@ function typewritter() {
     }, 50);
 }
 
+
 // SCREEN 3 - COUNCIL SUMMONS
 
 councilSummons.addEventListener("click", function () {
-    transmission.hidden = true;
-    invitation.hidden = false;
+    showScreen(transmission, invitation);
 });
+
 
 // SCREEN 4 - GUEST IDENTIFICATION
 
 identityBtn.addEventListener("click", function () {
-    invitation.hidden = true;
-    identification.hidden = false;
+    showScreen(invitation, identification);
 });
+
 
 // SCREEN 5 - CHARACTER ASSIGNMENT
 
@@ -76,24 +108,36 @@ assignBtn.addEventListener("click", async function () {
     }
 
     assignBtn.disabled = true;
+    assignBtn.textContent = "Retrieving identity...";
 
     try {
         const character = await assignCharacter(name);
 
         displayCharacter(character);
 
-        identification.hidden = true;
-        characterProfile.hidden = false;
+        showScreen(identification, characterProfile);
+
     } catch (error) {
         console.error(error);
         alert("Identity retrieval failed. Please try again.");
+
     } finally {
         assignBtn.disabled = false;
+        assignBtn.textContent = "Retrieve identity";
     }
 });
 
-// TEMPORARY ASSIGNMENT FUNCTION
-// DATABASE CONNECTION WILL GO HERE
+
+// ALLOW ENTER KEY FOR NAME SUBMISSION
+
+guestName.addEventListener("keydown", function (event) {
+    if (event.key === "Enter" && !assignBtn.disabled) {
+        assignBtn.click();
+    }
+});
+
+
+// DATABASE CHARACTER ASSIGNMENT
 
 async function assignCharacter(name) {
     const { data, error } = await db.rpc(
@@ -112,12 +156,26 @@ async function assignCharacter(name) {
 // DISPLAY CHARACTER PROFILE
 
 function displayCharacter(character) {
-    document.getElementById("characterName").textContent = character.name;
-    document.getElementById("characterUniverse").textContent = character.universe;
-    document.getElementById("characterImage").src = character.image;
-    document.getElementById("characterDescription").textContent = character.description;
-    document.getElementById("characterStrengths").textContent = character.strengths;
-    document.getElementById("characterWeaknesses").textContent = character.weaknesses;
+    document.getElementById("characterName").textContent =
+        character.name;
+
+    document.getElementById("characterUniverse").textContent =
+        character.universe;
+
+    document.getElementById("characterImage").src =
+        character.image;
+
+    document.getElementById("characterImage").alt =
+        character.name;
+
+    document.getElementById("characterDescription").textContent =
+        character.description;
+
+    document.getElementById("characterStrengths").textContent =
+        character.strengths;
+
+    document.getElementById("characterWeaknesses").textContent =
+        character.weaknesses;
 }
 
 
@@ -162,22 +220,13 @@ const worlds = [
     }
 ];
 
-// ATLAS ELEMENTS
 
-const atlasBtn = document.getElementById("atlasBtn");
-const atlas = document.getElementById("atlas");
-const worldGrid = document.getElementById("worldGrid");
-const worldProfile = document.getElementById("worldProfile");
-
-const backToAtlas = document.getElementById("backToAtlas");
-const backToCharacter = document.getElementById("backToCharacter");
-
-// OPEN ATLAS
+// SCREEN 6 - OPEN ATLAS
 
 atlasBtn.addEventListener("click", function () {
-    characterProfile.hidden = true;
-    atlas.hidden = false;
+    showScreen(characterProfile, atlas);
 });
+
 
 // GENERATE WORLD CARDS
 
@@ -202,29 +251,45 @@ worlds.forEach(function (world) {
     worldGrid.appendChild(card);
 });
 
-// DISPLAY SELECTED WORLD
+
+// SCREEN 7 - DISPLAY SELECTED WORLD
 
 function displayWorld(world) {
-    document.getElementById("worldName").textContent = world.name;
-    document.getElementById("worldImage").src = world.image;
-    document.getElementById("worldImage").alt = world.name;
-    document.getElementById("worldDescription").textContent = world.description;
-    document.getElementById("worldCharacters").textContent = world.characters;
+    document.getElementById("worldName").textContent =
+        world.name;
 
-    atlas.hidden = true;
-    worldProfile.hidden = false;
+    document.getElementById("worldImage").src =
+        world.image;
+
+    document.getElementById("worldImage").alt =
+        world.name;
+
+    document.getElementById("worldDescription").textContent =
+        world.description;
+
+    document.getElementById("worldCharacters").textContent =
+        world.characters;
+
+    showScreen(atlas, worldProfile);
 }
+
 
 // RETURN TO ATLAS
 
 backToAtlas.addEventListener("click", function () {
-    worldProfile.hidden = true;
-    atlas.hidden = false;
+    showScreen(worldProfile, atlas);
 });
+
 
 // RETURN TO CHARACTER
 
 backToCharacter.addEventListener("click", function () {
-    atlas.hidden = true;
-    characterProfile.hidden = false;
+    showScreen(atlas, characterProfile);
+});
+
+
+// SCREEN 8 - END OF TRANSMISSION
+
+endingBtn.addEventListener("click", function () {
+    showScreen(atlas, ending);
 });

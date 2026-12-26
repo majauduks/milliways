@@ -1,93 +1,154 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Milliways  | Transmission 032</title>
+    <title>Milliways | Transmission 032</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+
     <h1>Milliways</h1>
-    <<section id="intro">
-    <h2>Transmission No. 032</h2>
 
-    <img id="invitationImage"
-         src="images/invitation.png"
-         alt="Milliways incoming transmission">
+    <!-- SCREEN 1 - INCOMING TRANSMISSION -->
 
-    <p>An anomaly has been detected</p>
+    <section id="intro">
+        <h2>Transmission No. 032</h2>
 
-    <button id="decryptBtn">Decrypt transmission</button>
-</section>
-    
-    
-    <section id="transmission" hidden>
-        <p id="message"></p>
-        <button id="councilSummons" hidden>Access council summons</button>
+        <img id="invitationImage"
+             src="images/invitation.png"
+             alt="Milliways incoming transmission">
+
+        <p>An anomaly has been detected</p>
+
+        <button id="decryptBtn">Decrypt transmission</button>
     </section>
 
-    
-    
+
+    <!-- SCREEN 2 - DECRYPTION -->
+
+    <section id="transmission" hidden>
+        <p id="message"></p>
+
+        <button id="councilSummons" hidden>
+            Access council summons
+        </button>
+    </section>
+
+
+    <!-- SCREEN 3 - INVITATION -->
 
     <section id="invitation" hidden>
         <h2>CLASSIFIED DOCUMENT //032</h2>
+
         <h1>INTERDIMENSIONAL COUNCIL</h1>
+
         <p>Your presence is hereby requested at an emergency gathering of representatives from across the multiverse.</p>
+
         <p>DATE OF CONVERGENCE</p>
         <p>09.01.2027</p>
+
         <p>Coordinates</p>
         <p>Planet Earth · East Gate Living</p>
+
         <button id="identity">Retrieve your identity</button>
     </section>
-<section id="identification" hidden>
-    <h2>Interdimensional Identification System</h2>
-    <p>Enter your earthly name.</p>
-    <input type="text" id="guestName" placeholder="Your name">
-    <button id="assignBtn">Retrieve identity</button>
-</section>
 
-<section id="characterProfile" hidden>
-    <h2>Identity confirmed</h2>
 
-    <img id="characterImage" alt="Character portrait">
-    <h1 id="characterName"></h1>
-    <h2 id="characterUniverse"></h2>
+    <!-- SCREEN 4 - GUEST IDENTIFICATION -->
 
-    <p id="characterDescription"></p>
+    <section id="identification" hidden>
+        <h2>Interdimensional Identification System</h2>
 
-    <h2>Strengths</h2>
-    <p id="characterStrengths"></p>
+        <p>Enter your earthly name.</p>
 
-    <h2>Weaknesses</h2>
-    <p id="characterWeaknesses"></p>
+        <input type="text" id="guestName" placeholder="Your name">
 
-    <button id="atlasBtn">Access interdimensional atlas</button>
-</section>
-<section id="atlas" hidden>
-    <h2>INTERDIMENSIONAL ATLAS</h2>
-    <p>Select a reality to explore.</p>
+        <button id="assignBtn">Retrieve identity</button>
+    </section>
 
-    <div id="worldGrid"></div>
 
-    <button id="backToCharacter">Return to identity</button>
-</section>
+    <!-- SCREEN 5 - CHARACTER PROFILE -->
 
-<section id="worldProfile" hidden>
-    <h2>CLASSIFIED REALITY FILE</h2>
+    <section id="characterProfile" hidden>
+        <h2>Identity confirmed</h2>
 
-    <img id="worldImage" alt="World illustration">
+        <img id="characterImage" alt="Character portrait">
 
-    <h1 id="worldName"></h1>
-    <p id="worldDescription"></p>
+        <h1 id="characterName"></h1>
+        <h2 id="characterUniverse"></h2>
 
-    <h2>COUNCIL REPRESENTATIVES</h2>
-    <p id="worldCharacters"></p>
+        <p id="characterDescription"></p>
 
-    <button id="backToAtlas">Return to atlas</button>
-</section> 
+        <h2>Strengths</h2>
+        <p id="characterStrengths"></p>
+
+        <h2>Weaknesses</h2>
+        <p id="characterWeaknesses"></p>
+
+        <button id="atlasBtn">Access interdimensional atlas</button>
+    </section>
+
+
+    <!-- SCREEN 6 - INTERDIMENSIONAL ATLAS -->
+
+    <section id="atlas" hidden>
+        <h2>INTERDIMENSIONAL ATLAS</h2>
+
+        <p>Select a reality to explore.</p>
+
+        <div id="worldGrid"></div>
+
+        <button id="backToCharacter">Return to identity</button>
+
+        <button id="endingBtn">Conclude briefing</button>
+    </section>
+
+
+    <!-- SCREEN 7 - WORLD PROFILE -->
+
+    <section id="worldProfile" hidden>
+        <h2>CLASSIFIED REALITY FILE</h2>
+
+        <img id="worldImage" alt="World illustration">
+
+        <h1 id="worldName"></h1>
+
+        <p id="worldDescription"></p>
+
+        <h2>COUNCIL REPRESENTATIVES</h2>
+
+        <p id="worldCharacters"></p>
+
+        <button id="backToAtlas">Return to atlas</button>
+    </section>
+
+
+    <!-- SCREEN 8 - END OF TRANSMISSION -->
+
+    <section id="ending" hidden>
+        <h2>BRIEFING COMPLETE</h2>
+
+        <p>Your identity has been established.</p>
+        <p>The realities have been mapped.</p>
+        <p>The fundamental answer remains compromised.</p>
+
+        <h1>PREPARE FOR THE BATTLE FOR REALITY.</h1>
+
+        <h2>SEE YOU ON 09.01.2027</h2>
+
+        <p>Until then, don't panic.</p>
+
+        <p id="endTransmission">— END OF TRANSMISSION —</p>
+    </section>
+
+
+    <!-- SCRIPT CONNECTIONS -->
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="script.js"></script>
+
 </body>
 </html>
